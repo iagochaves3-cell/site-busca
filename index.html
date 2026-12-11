@@ -139,7 +139,13 @@ function busca(termo){
     else if(g.indexOf(t)>=0) sc=3;
     if(sc>=0) out.push({r:r,i:k,sc:sc});
   }
-  out.sort(function(a,b){return a.sc-b.sc||a.i-b.i;});
+  // desempate: título mais curto primeiro (o termo pesa mais), depois fonte
+  out.sort(function(a,b){
+    if(a.sc!==b.sc) return a.sc-b.sc;
+    var la=a.r[1].length, lb=b.r[1].length;
+    if(la!==lb) return la-lb;
+    return a.i-b.i;
+  });
   return out;
 }
 
